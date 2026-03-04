@@ -1,0 +1,50 @@
+.box {
+  background: var(--c-panel); border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); color: var(--c-text);
+}
+.title, .subtitle { color: var(--c-text); }
+.heading { color: var(--c-text-muted); }
+
+.input, .textarea, .select select {
+  background: var(--c-input); border-color: var(--c-border-strong); color: var(--c-text);
+}
+.input::placeholder, .textarea::placeholder { color: var(--c-text-muted); }
+
+.button.is-primary{ background:var(--c-primary); border-color:var(--c-primary); color:#fff; }
+.button.is-link   { background:var(--c-link);    border-color:var(--c-link);    color:#fff; }
+.button.is-success{ background:var(--c-success); border-color:var(--c-success); color:#062312; }
+.button.is-warning{ background:var(--c-warning); border-color:var(--c-warning); color:#2b1900; }
+.button.is-danger { background:var(--c-danger);  border-color:var(--c-danger);  color:#2b0b0b; }
+.button.is-dark   { background:#1e2633; border-color:var(--c-border-strong); color:var(--c-text); }
+.button.is-light  { background:var(--c-panel-2); border-color:var(--c-border); color:var(--c-text-soft); }
+
+.tag{ background:var(--c-panel-2); border:1px solid var(--c-border); color:var(--c-text-soft); }
+.tag.is-success{ background:rgba(34,197,94,.12); color:var(--c-success); border-color:rgba(34,197,94,.35); }
+.tag.is-danger { background:rgba(239,68,68,.12); color:var(--c-danger);  border-color:rgba(239,68,68,.35); }
+
+.table{ background:var(--c-panel); color:var(--c-text); }
+.table thead th{ color:var(--c-text-muted); border-color:var(--c-border); }
+.table td, .table th{ border-color:var(--c-border); }
+.table.is-striped tbody tr:not(.is-selected):nth-child(2n){ background:var(--c-panel-2); }
+
+.message.is-danger .message-body{ background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); color:var(--c-danger); }
+.message.is-success .message-body{ background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.35); color:var(--c-success); }
+.message.is-light .message-body{ background:var(--c-panel-2); border-color:var(--c-border); color:var(--c-text-soft); }
+
+pre, code { font-family: var(--font-mono); }
+pre {
+  background: var(--c-panel-2); border: 1px solid var(--c-border); border-radius: var(--radius-md);
+  padding: 12px; color: var(--c-text); overflow: auto;
+}
+
+.level { gap: .75rem; }
+.container.is-fluid { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+.container.is-fluid.is-wide { max-width: 1440px; margin: 0 auto; }
+
+.input, .textarea, .button, .tag, .box, .tabs a {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+/* Bulma columns sometimes add negative margins; neutralize for mid widths */
+@media (max-width: 1400px) { .columns { margin-left: 0; margin-right: 0; } }
+.columns { margin-left: 0 !important; margin-right: 0 !important; }

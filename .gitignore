@@ -1,0 +1,50 @@
+# Node / Vite
+node_modules/
+dist/
+.vite/
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Env (use .env.example for templates)
+.env
+.env.*
+!.env.example
+
+# Editor cruft
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+coverage/
+.junit/
+.nyc_output/
+
+# Tauri / Rust
+**/target/
+tauri/target/
+# If you auto-generate icons, you can ignore them; otherwise keep them tracked
+# tauri/icons/
+
+# OS junk
+Icon?
+.Trashes
+*.orig
+*.rej
+
+# Misc build caches
+.cache/
+.parcel-cache/
+.eslintcache

@@ -1,0 +1,29 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { background: var(--c-bg); color: var(--c-text); font-family: var(--font-ui); line-height: 1.35; }
+::selection { background: var(--c-selection); }
+
+a { color: var(--c-link); }
+a:hover { opacity: .9; }
+
+kbd {
+  background: var(--c-panel-2); border: 1px solid var(--c-border); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 .35rem; font-family: var(--font-mono); font-size: .85em;
+}
+
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--c-border-strong); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+:where(button,[role="button"],a,input,textarea,select):focus {
+  outline: none; box-shadow: var(--focus-ring); border-color: var(--c-primary);
+}
+
+.is-clickable { cursor: pointer; }
+
+/* Avoid any accidental horizontal bleed */
+html, body, .container.is-fluid { overflow-x: hidden; }

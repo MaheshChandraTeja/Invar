@@ -1,0 +1,14 @@
+.json-tree{ margin: .25rem 0; }
+.json-tree > .jt-children{ margin-left: .75rem; }
+.jt-row{ display:flex; align-items:baseline; gap:.25rem; padding:2px 0; }
+.jt-sum{ cursor:pointer; user-select:none; color:var(--c-text-soft); }
+.jt-key{ color:#93c5fd; }
+.jt-index{ color:#a3a3a3; }
+.jt-sep{ color:#6b7280; }
+.jt-str{ color:#22c55e; }
+.jt-num{ color:#f59e0b; }
+.jt-bool{ color:#38bdf8; }
+.jt-null{ color:#ef4444; }
+.jt-unk{ color:#e5e7eb; }
+.jt-meta{ color:var(--c-text-muted); font-size:.85em; margin-left:.35rem; }
+.jt-brace,.jt-bracket{ color:var(--c-text-muted); }
