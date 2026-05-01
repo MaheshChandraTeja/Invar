@@ -6,7 +6,7 @@ export default function FormUrlEditor({
   fields, onChange,
 }: { fields: KV[]; onChange: (next: KV[]) => void; }) {
   return (
-    <KVEditor rows={fields} onChange={onChange}
+    <KVEditor value={fields} onChange={onChange}
       placeholderKey="key" placeholderValue="value"
       addLabel="Add field" />
   );

@@ -48,6 +48,12 @@ export type EnvVarRow = {
 
 class InvarDB extends Dexie {
 
+  history!: Table<HistoryRow, ID>;
+  collections!: Table<CollectionRow, ID>;
+  requests!: Table<SavedRequestRow, ID>;
+  envs!: Table<EnvironmentRow, ID>;
+  envVars!: Table<EnvVarRow, number>;
+
   constructor() {
     super("invar_db");
 

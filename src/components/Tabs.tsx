@@ -20,7 +20,7 @@ export default function Tabs({
   return (
     <ul className="tabsbar">
       {tabs.map(t => {
-        const active = t.id === value;
+        const active = t.id === activeId;
         return (
           <li key={t.id} className={`tab ${active ? "is-active" : ""}`}>
             <button className="tab__btn" onClick={() => onChange(t.id)} title={t.title}>

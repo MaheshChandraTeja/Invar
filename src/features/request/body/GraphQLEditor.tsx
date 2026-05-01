@@ -3,7 +3,7 @@ import TextArea from "@/components/TextArea";
 import { GraphQLBody } from "@/features/request/types";
 import { z } from "zod";
 
-const VarsSchema = z.union([z.record(z.any()), z.null()]);
+const VarsSchema = z.union([z.record(z.string(), z.any()), z.null()]);
 
 export default function GraphQLEditor({ value, onChange }:{
   value: GraphQLBody; onChange: (next: GraphQLBody)=>void;

@@ -54,7 +54,7 @@ const sanitizeAuth = (a?: AuthConfig): AuthConfig | undefined => {
 };
 
 async function getStore(): Promise<Store> {
-  if (!store) store = new Store(FILE);
+  if (!store) store = await Store.load(FILE);
   return store!;
 }
 async function readRoot(): Promise<Root> {

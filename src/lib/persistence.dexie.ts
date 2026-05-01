@@ -17,7 +17,7 @@ export async function appendHistoryDexie(r: {
   const count = await db.history.count();
   if (count > 1000) {
     const old = await db.history.orderBy("ts").limit(count - 1000).toArray();
-    await db.history.bulkDelete(old.map(x => x.id));
+    await db.history.bulkDelete(old.map((x: HistoryRow) => x.id));
   }
 }
 
@@ -96,13 +96,13 @@ export async function exportAllToJson() {
     v: 1,
     exportedAt: now(),
     collections: await Promise.all(
-      collections.map(async (c) => ({
+      collections.map(async (c: CollectionRow) => ({
         ...c,
         items: await db.requests.where("collectionId").equals(c.id).toArray(),
       }))
     ),
     environments: await Promise.all(
-      (await db.envs.toArray()).map(async (e) => ({
+      (await db.envs.toArray()).map(async (e: EnvironmentRow) => ({
         ...e,
         vars: await db.envVars.where("envId").equals(e.id).toArray(),
       }))

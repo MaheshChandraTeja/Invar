@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { ensureDefaultCollectionDexie as ensureDefaultCollection, listSavedRequestsDexie as listSaved } from "@/lib/persistence.dexie";
 import { applyAuth } from "@/lib/auth";
-import { runCheck, createDefaultCheck } from "@/features/checks/logic";
+import { runCheck } from "@/features/checks/logic";
+import type { TimeLessThanCheck } from "@/features/checks/logic";
 import type { RequestInput } from "@/features/request/types";
 
 type Row = {
@@ -21,7 +22,12 @@ export default function Runner() {
     (async () => {
       const col = await ensureDefaultCollection();
       const items = await listSaved(col.id);
-      setRows(items.map(it => ({ id: it.id, name: it.name, request: it.request as any, selected: true })));
+      setRows(items.map((it: { id: string; name: string; request: RequestInput }) => ({
+        id: it.id,
+        name: it.name,
+        request: it.request as any,
+        selected: true,
+      })));
     })().catch(console.error);
   }, []);
 
@@ -43,7 +49,15 @@ export default function Runner() {
         // simple built-in pass rule: status 2xx & time < 2s
         const basePass = resp.ok && timeMs < 2000;
         // optional: run any default checks
-        const timing = runCheck({ ...createDefaultCheck("timeLessThan"), ms: 2000, id: "t" }, resp);
+        const timingCheck: TimeLessThanCheck = {
+          id: "t",
+          kind: "timeLessThan",
+          enabled: true,
+          label: "Time < 2s",
+          ms: 2000,
+        };
+
+        const timing = runCheck(timingCheck, resp);
 
         next[i].result = { pass: basePass && timing.pass, timeMs, status: resp.status };
       } catch {

@@ -61,7 +61,13 @@ export type Check =
   | SchemaZodCheck
   | SchemaJsonCheck;
 
-export type CheckEval = { id: string; pass: boolean; info: string };
+export type CheckEval = {
+  id: string;
+  pass: boolean;
+  info: string;
+  error?: string;
+  details?: string;
+};
 
 export function isComplete(check: Check): boolean {
   return isCheckConfigValid(check);
@@ -70,7 +76,7 @@ export function isComplete(check: Check): boolean {
 export function evaluateChecks(
   checks: unknown,
   resp: Pick<ResponseOutput, "status" | "durationMs" | "headers" | "body">
-): { results: { id: string; pass: boolean; info: string }[]; allPass: boolean } {
+): { results: CheckEval[]; allPass: boolean } {
   const list = asArray<Check>(checks);
   const enabled = list.filter(c => c && (c as any).enabled !== false && isCheckConfigValid(c));
   const results = enabled.map(c => ({ id: c.id, ...runCheck(c, resp) }));
@@ -127,7 +133,12 @@ export function isCheckConfigValid(check: Check): boolean {
   }
 }
 
-export type CheckRunResult = { pass: boolean; info: string };
+export type CheckRunResult = {
+  pass: boolean;
+  info: string;
+  error?: string;
+  details?: string;
+};
 
 export function runCheck(
   check: Check,
@@ -163,7 +174,7 @@ export function runCheck(
         if (!parsed.ok) return { pass: false, info: "invalid json" };
         let schema: ZodSchema<any>;
         try {
-          const factory = new Function("z", `return (${src});`) as (z: typeof z) => ZodSchema<any>;
+          const factory = new Function("z", `return (${src});`) as (zodApi: typeof z) => ZodSchema<any>;
           schema = factory(z);
         } catch (e: any) {
           return { pass: false, info: `invalid zod: ${String(e)}` };

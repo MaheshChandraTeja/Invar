@@ -19,7 +19,7 @@ export default function MultipartEditor({
   return (
     <div>
       <p className="heading">Fields</p>
-      <KVEditor rows={mp.fields} onChange={setFields}
+      <KVEditor value={mp.fields} onChange={setFields}
         placeholderKey="field name" placeholderValue="value" addLabel="Add field" />
 
       <hr style={{ margin: "0.75rem 0" }} />

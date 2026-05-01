@@ -35,7 +35,7 @@ import SplitView from "@/layout/SplitView";
 import ComposerPane from "@/features/request/ComposerPane";
 import InspectorPane from "@/features/inspector/InspectorPane";
 
-type Section = "params" | "headers" | "auth" | "body";
+type Section = "params" | "headers" | "env" | "auth" | "body";
 const LS_KEY = "invar:last-request";
 
 export default function Home() {
@@ -227,7 +227,9 @@ export default function Home() {
       if (!activeEnvId) { setEnvVarsMap({}); return; }
       const vars = await listEnvVars(activeEnvId);
       const m: Record<string,string> = {};
-      vars.forEach(v => { m[v.key] = v.value; });
+      vars.forEach((v: { key: string; value: string }) => {
+        m[v.key] = v.value;
+      });
       setEnvVarsMap(m);
     })();
   }, [activeEnvId]);

@@ -35,7 +35,8 @@ export default function SplitView({
     };
     const onUp = () => { down = false; };
 
-    const g = el.querySelector(".splitview__gutter")!;
+    const g = el.querySelector<HTMLDivElement>(".splitview__gutter");
+    if (!g) return;
     g.addEventListener("mousedown", onDown);
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);

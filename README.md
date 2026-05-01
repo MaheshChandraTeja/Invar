@@ -1,178 +1,326 @@
 # Invar
 
-**Minimalist, local-first API requester and response inspector.**
+Local-first API requester, response inspector, and validation runner for desktop.
 
-Invar is a Tauri desktop client for crafting HTTP requests, sending them safely, and validating responses with configurable checks. It is designed for engineers who want speed, clarity, and a clean UI without a heavy cloud backend.
+Fast to open. Explicit by design. Built for engineers who want request composition, response inspection, and repeatable checks without handing the workflow to a cloud workspace.
 
----
+[![Runtime](https://img.shields.io/badge/runtime-Tauri%20v2-24C8DB)](https://tauri.app/)
+[![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-3178C6)](https://react.dev/)
+[![Backend](https://img.shields.io/badge/backend-Rust%20%2B%20Reqwest-000000)](https://www.rust-lang.org/)
+[![Storage](https://img.shields.io/badge/storage-local%20IndexedDB-2F855A)](https://dexie.org/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Why Invar
-
-Most API tools are either:
-- heavy platforms that push you into workspaces and accounts, or
-- simple clients with weak response inspection and validation.
-
-Invar is built to sit in the middle:
-- **Local-first**: runs entirely on your machine
-- **Fast**: minimal UI, instant feedback
-- **Inspectable**: response body, headers, metadata, and checks in one place
-- **Composable**: variables, environments, and auth layers you can control
+Quick Start | Core Capabilities | Architecture | Testing | Packaging | Authors
 
 ---
 
-## Research Motivation
+## What Is Invar?
 
-Modern API development is increasingly distributed and stateful, yet most tooling still treats requests as one-off actions without explicit guarantees about repeatability, traceability, or validation. Invar is motivated by the question:
+**Invar** is a desktop API client for composing HTTP requests, sending them through a local Rust core, inspecting responses, and validating results with explicit checks.
 
-**What does it mean for API testing to be deterministic, local-first, and inspectable by default?**
+It is designed for local developer workflows where the request, the response, and the validation result should be inspectable in one place.
 
-In particular, this project explores:
-- How request construction can be made transparent and reproducible
-- How response verification can be explicit, structured, and user-owned
-- How local tooling can remain powerful without becoming heavy or opaque
+Invar helps you:
 
-Invar serves both as a practical tool and as a platform for studying trustworthy, minimal developer workflows around API composition and verification.
+- compose requests across methods, headers, query params, auth, and body types,
+- apply environment and local variables before execution,
+- send requests through Tauri IPC into a Rust `reqwest` runtime,
+- inspect response status, headers, body, size, and timing,
+- run checks for status, headers, JSON paths, response time, Zod schemas, and JSON schemas,
+- save, reload, export, import, and run request collections locally.
 
 ---
 
-## Features
+## Design Goals
 
-### Requests
-- GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS
-- Query params and custom headers
-- Per-request body types: JSON, Text, Form, Multipart, GraphQL, Binary
-- URL and header variable substitution
+- **Local-first operation**: request history, collections, variables, and execution stay on the machine.
+- **Inspectable behavior**: request building, auth application, response metadata, and checks are visible.
+- **Repeatable validation**: checks turn ad hoc manual inspection into explicit pass/fail signals.
+- **Small desktop footprint**: Tauri shell, React UI, and Rust network execution without a hosted backend.
+- **Practical workflow**: compose, send, inspect, save, rerun, and export without ceremony.
 
-### Responses
-- Body preview with size tracking
-- Header inspection
-- Content type detection
-- JSON pretty-printing
+---
+
+## Core Capabilities
+
+### Request Composer
+
+- HTTP methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
+- Query parameter editor
+- Header editor
+- Request tabs
+- Split request/response workspace
+- Variable replacement for URL, params, headers, and body
+
+### Body Modes
+
+- JSON
+- Raw text
+- Form URL encoded
+- Multipart form data
+- GraphQL
+- Binary payload metadata
+
+### Authentication
+
+- No auth
+- Bearer token
+- Basic auth
+- API key in header or query string
+
+### Response Inspector
+
+- Status and timing metadata
+- Response headers
+- Body viewer
+- JSON-aware display
+- Size and content-type handling
 
 ### Checks
+
 - Status equals
 - Header contains
 - JSON path equals
 - Time less than
 - Zod schema validation
-- JSON schema validation
+- JSON Schema validation
 
-### Auth
-- Bearer token
-- Basic auth
-- API key in Header or Query
+### Local Persistence
 
-### Environments
-- Global and local variable layers
-- Token replacement in URL, params, headers, and body
+- Saved requests
+- Default collection support
+- Request history
+- Environment variables
+- JSON import/export for local data transfer
+
+### Collection Runner
+
+- Select saved requests
+- Run requests in sequence
+- Track status, duration, and pass/fail result
+- Apply a built-in response time rule for runner execution
 
 ---
 
-## Architecture Overview
+## Architecture
 
-Invar is a desktop application with a clean split between UI and network execution:
-
-```
+```text
 React UI (TypeScript)
-        |
-        | Tauri IPC
-        v
-Rust Core (Reqwest)
+  |
+  | Tauri IPC
+  v
+Rust Command Layer
+  |
+  | reqwest + tokio
+  v
+HTTP Runtime
 ```
 
-- The UI builds and validates requests.
-- The Rust core performs network I/O and returns structured responses.
-- All execution is local-only.
+The UI owns composition and inspection. The Rust side owns network execution. Persistence stays local through IndexedDB/Dexie-backed storage.
 
 ---
 
-## Request + Response Flow
+## Request Execution Flow
 
-1. Compose request (method, URL, params, headers, body)
-2. Apply environment variables and auth
-3. Send via Rust core
-4. Inspect response metadata and body
-5. Run checks and display pass/fail state
+1. Compose method, URL, params, headers, auth, body, and checks.
+2. Merge global, environment, collection, and local variables.
+3. Apply auth to the outgoing request.
+4. Send the request through the Tauri command layer.
+5. Receive structured response output.
+6. Inspect metadata, headers, and body.
+7. Run enabled checks and surface pass/fail state.
+8. Save or export the request state when needed.
 
 ---
 
 ## Tech Stack
 
-- **Frontend**: React, TypeScript, Vite, Bulma, Zustand
-- **Desktop Runtime**: Tauri
-- **Backend**: Rust, Reqwest, Tokio
-- **Storage**: Local (Dexie/IndexedDB as needed)
+| Layer | Technology |
+|---|---|
+| Desktop shell | Tauri v2 |
+| Frontend | React, TypeScript, Vite |
+| UI styling | Bulma, custom CSS |
+| State | Zustand, Immer |
+| Local storage | Dexie / IndexedDB |
+| Backend runtime | Rust, Reqwest, Tokio |
+| Validation | Zod, AJV / JSON Schema |
+| Tests | Vitest |
 
 ---
 
-## Getting Started
+## Repository Layout
+
+```text
+.
+|- src/
+|  |- components/        shared UI components
+|  |- features/
+|  |  |- checks/         check models, editor, and evaluation logic
+|  |  |- env/            environment variable UI
+|  |  |- inspector/      response inspection panes
+|  |  |- request/        request composer, body editors, auth, toolbar
+|  |  `- response/       response metadata, headers, body rendering
+|  |- layout/            split-pane layout
+|  |- lib/               auth, variables, persistence, JSON, Tauri bridge
+|  |- pages/             main app and collection runner screens
+|  |- store/             Zustand stores
+|  `- styles/            app styling
+|- tauri/
+|  |- src/main.rs        Rust command surface and HTTP execution
+|  |- icons/             generated app icons
+|  `- tauri.conf.json    Tauri app and bundle configuration
+|- tests/                Vitest coverage for request/check/variable logic
+|- release/              generated installers, ignored by Git
+`- public/               source web/static assets
+```
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js `>= 18`
+- pnpm
+- Rust stable toolchain
+- Tauri v2 system prerequisites for your OS
 
 ### Install
 
-```
+```bash
 pnpm install
 ```
 
-### Run (Web UI)
+### Run Web UI
 
-```
+```bash
 pnpm dev
 ```
 
-Vite runs at `http://localhost:1420/` by default.
+Vite runs at `http://localhost:1420` by default.
 
-### Run (Desktop)
+### Run Desktop App
 
-```
+```bash
 pnpm tauri:dev
 ```
 
+### Build Frontend
+
+```bash
+pnpm build
+```
+
+### Build Desktop App
+
+```bash
+pnpm tauri:build
+```
+
 ---
 
-## Tests
+## Testing
 
-Vitest is used for core logic tests (requests, responses, checks, variables, URL building, etc).
+Run the Vitest suite:
 
-```
+```bash
 pnpm test:run
 ```
 
+The current tests cover request construction, params, headers, body behavior, auth application, variables, environments, response helpers, JSON path behavior, and check evaluation.
+
 ---
 
-## Project Structure (High Level)
+## Packaging
 
-```
-src/
-  components/        UI components
-  features/          Request, response, checks, env
-  lib/               Utilities (auth, variables, JSON, etc)
-  store/             Zustand state
-  styles/            Theme + UI styles
+Tauri can produce Windows installers from this project.
 
-tauri/
-  src/               Rust core + Tauri commands
+### EXE Installer
+
+```bash
+pnpm tauri build --bundles nsis --ci
 ```
+
+### MSI Installer
+
+```bash
+pnpm tauri build --bundles msi --ci
+```
+
+Generated installer artifacts should be copied into:
+
+```text
+release/
+```
+
+The `release/` directory is intentionally ignored by Git.
+
+---
+
+## Useful Scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start the Vite dev server |
+| `pnpm build` | Type-check and build the frontend |
+| `pnpm preview` | Preview the production frontend bundle |
+| `pnpm test` | Start Vitest in watch mode |
+| `pnpm test:run` | Run Vitest once with verbose output |
+| `pnpm tauri:dev` | Start the Tauri desktop app in dev mode |
+| `pnpm tauri:build` | Build the production desktop app |
+| `pnpm tauri:icon` | Regenerate Tauri icons from `public/icon.png` |
 
 ---
 
 ## Security Model
 
-- Local-only execution (no cloud dependencies)
-- Requests executed through a Rust core (single controlled entry point)
-- Explicit, visible request composition
+Invar is not a proxy service and does not require a hosted backend.
+
+- Request execution happens through the local Tauri/Rust process.
+- Saved requests and environment data are stored locally.
+- Secrets are sanitized before persisted request snapshots where supported.
+- Validation rules are explicit and user-controlled.
+- Network behavior is inspectable through the response metadata and body output returned by the Rust command layer.
 
 ---
 
-## Development Status
+## Current Implementation Notes
 
-Active development. The focus is on stability, clarity, and a polished local-first workflow.
+- The app is designed primarily for Tauri desktop execution.
+- Browser-only mode is useful for UI development, but request execution depends on the Tauri command bridge.
+- The collection runner currently applies a simple built-in success rule around `2xx` status and response time.
+- Large frontend chunks may trigger a Vite warning during production builds; the build still completes.
+
+---
+
+## Roadmap Direction
+
+- Harden collection runner reporting and saved run history.
+- Expand import/export ergonomics for team handoff without requiring cloud sync.
+- Improve response body rendering for large and binary-like payloads.
+- Add richer check result details and reusable check presets.
+- Continue tightening packaging, icons, release notes, and installer verification.
+
+---
+
+## About
+
+**Built by**
+
+**Mahesh Chandra Teja Garnepudi**  
+**Sagarika Srivastava**
+
+**Organization**
+
+**Kairais Tech**  
+https://www.kairais.com
 
 ---
 
 ## Authors
 
 **Mahesh Chandra Teja Garnepudi**  
-**Sagarika Srivastava**  
+**Sagarika Srivastava**
 
 Built at **Kairais Tech**
 
@@ -180,4 +328,4 @@ Built at **Kairais Tech**
 
 ## License
 
-Private project for now. Licensing details will be published later.
+This project is licensed under the [MIT License](LICENSE).

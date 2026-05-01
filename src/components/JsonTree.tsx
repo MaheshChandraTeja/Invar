@@ -26,7 +26,7 @@ function Value({ v }: { v: unknown }) {
   }
 }
 
-export default function JsonTree({ data, openLevels = 2, _depth = 0 }: { data: any; openLevels?: number }) {
+export default function JsonTree({ data, openLevels = 2, _depth = 0 }: Props) {
   if (isArr(data)) {
     const open = _depth < openLevels;
     return (
